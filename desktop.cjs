@@ -10,7 +10,7 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
-    title: "Game Baseline",
+    title: "game",
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -26,7 +26,7 @@ function createWindow() {
 
 function watchGameFiles() {
   const watchedDirectories = new Map([
-    [gameDirectory, new Set(["index.html", "main.js", "movement.js"])],
+    [gameDirectory, new Set(["index.html", "main.js", "player.js"])],
     [path.join(gameDirectory, "Assets"), new Set(["player.png"])],
   ]);
 
