@@ -1,0 +1,15 @@
+{
+  "name": "game-baseline",
+  "version": "1.0.0",
+  "private": true,
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}
