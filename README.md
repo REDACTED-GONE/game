@@ -8,5 +8,6 @@ npm install
 npm start
 ```
 
-Files in `game/` are safe to edit and code in.
-Don't push bs into main.js (main.js needs to be clean, code in seperate files like player.js)
+Files in `game/` are safe to edit. `window.js` handles screen sizing and
+scaling, `player.js` handles the player, and `main.js` runs the game loop.
+`Assets/temp_bg.avif` is the background image and scales to fill the window.

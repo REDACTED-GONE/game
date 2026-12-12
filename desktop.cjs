@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, Menu } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -11,12 +11,15 @@ function createWindow() {
     width: 800,
     height: 600,
     title: "game",
+    autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
     },
   });
+  mainWindow.setMenu(null);
+  mainWindow.setMenuBarVisibility(false);
 
   mainWindow.on("closed", () => {
     mainWindow = null;
@@ -26,8 +29,15 @@ function createWindow() {
 
 function watchGameFiles() {
   const watchedDirectories = new Map([
-    [gameDirectory, new Set(["index.html", "main.js", "player.js"])],
-    [path.join(gameDirectory, "Assets"), new Set(["player.png"])],
+    [gameDirectory, new Set(["index.html", "main.js", "player.js", "window.js"])],
+    [
+      path.join(gameDirectory, "Assets"),
+      new Set(["temp_bg.avif"]),
+    ],
+    [
+      path.join(gameDirectory, "Assets", "Player"),
+      new Set(["p_standing.png", "p_walking.png", "dropshadow.png"]),
+    ],
   ]);
 
   for (const [directory, files] of watchedDirectories) {
@@ -49,6 +59,7 @@ function watchGameFiles() {
 }
 
 app.whenReady().then(() => {
+  Menu.setApplicationMenu(null);
   createWindow();
   watchGameFiles();
 

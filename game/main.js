@@ -1,23 +1,40 @@
 const canvas = document.getElementById("game");
 const context = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+const backgroundImage = new Image();
+backgroundImage.src = "./Assets/temp_bg.avif";
 
-const player = new window.GamePlayer(canvas);
+const gameWindow = new window.GameWindow(canvas);
+const player = new window.GamePlayer(canvas, gameWindow.scale);
 let previousFrameTime = 0;
 
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  player.keepInBounds();
-  draw();
-}
+backgroundImage.addEventListener("error", () => {
+  console.error("Failed to load background image:", backgroundImage.src);
+});
 
 function draw() {
-  context.fillStyle = "#fff";
-  context.fillRect(0, 0, canvas.width, canvas.height);
+  if (backgroundImage.complete && backgroundImage.naturalWidth > 0) {
+    const scale = Math.max(
+      canvas.width / backgroundImage.naturalWidth,
+      canvas.height / backgroundImage.naturalHeight,
+    );
+    const width = backgroundImage.naturalWidth * scale;
+    const height = backgroundImage.naturalHeight * scale;
+    context.drawImage(
+      backgroundImage,
+      (canvas.width - width) / 2,
+      (canvas.height - height) / 2,
+      width,
+      height,
+    );
+  } else {
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
   player.draw(context);
 }
+
+
 
 function update(time) {
   const deltaTime = previousFrameTime
@@ -29,6 +46,8 @@ function update(time) {
   requestAnimationFrame(update);
 }
 
-window.addEventListener("resize", resize);
-resize();
+gameWindow.onResize((dimensions) => {
+  player.resize(dimensions);
+  draw();
+});
 requestAnimationFrame(update);
